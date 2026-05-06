@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Landing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=Syncopate:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-1: #0a0014;
+        --bg-2: #120033;
+        --neon-cyan: #00f9ff;
+        --neon-pink: #ff0bd6;
+        --neon-lime: #89ff00;
+        --neon-orange: #ff7b00;
+        --neon-blue: #3b4dff;
+        --text-main: #f9f6ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+      }
+
+      body {
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(255, 11, 214, 0.4), transparent 45%),
+          radial-gradient(circle at 80% 15%, rgba(0, 249, 255, 0.4), transparent 40%),
+          radial-gradient(circle at 75% 80%, rgba(137, 255, 0, 0.35), transparent 40%),
+          linear-gradient(120deg, var(--bg-1), var(--bg-2));
+        animation: bg-drift 18s linear infinite;
+        color: var(--text-main);
+      }
+
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        min-height: 100vh;
+        isolation: isolate;
+        padding: clamp(1rem, 3vw, 3rem);
+      }
+
+      .stage::before,
+      .stage::after {
+        content: "";
+        position: absolute;
+        inset: -20vmax;
+        z-index: -2;
+        filter: blur(28px) saturate(130%);
+        opacity: 0.8;
+      }
+
+      .stage::before {
+        background:
+          conic-gradient(from 180deg, var(--neon-cyan), var(--neon-pink), var(--neon-orange), var(--neon-lime), var(--neon-blue), var(--neon-cyan));
+        animation: hue-spin 10s linear infinite;
+      }
+
+      .stage::after {
+        z-index: -1;
+        inset: 0;
+        background-image:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mix-blend-mode: screen;
+        opacity: 0.22;
+        animation: grid-slide 8s linear infinite;
+      }
+
+      .neon-text {
+        margin: 0;
+        max-width: min(92vw, 1200px);
+        text-align: center;
+        text-wrap: balance;
+        font-family: "Syncopate", "Audiowide", "Trebuchet MS", sans-serif;
+        font-weight: 700;
+        font-size: clamp(1.5rem, 6vw, 5.2rem);
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--text-main);
+        text-shadow:
+          0 0 0.05em rgba(255, 255, 255, 0.9),
+          0 0 0.2em var(--neon-cyan),
+          0 0 0.5em var(--neon-pink),
+          0 0 0.9em var(--neon-blue),
+          0 0 1.2em var(--neon-lime);
+        animation: neon-pulse 2.6s ease-in-out infinite alternate,
+          chroma-jitter 7s steps(2, end) infinite;
+      }
+
+      @keyframes bg-drift {
+        0% {
+          background-position: 0% 20%, 100% 0%, 50% 80%, 0% 50%;
+        }
+        100% {
+          background-position: 120% 30%, -20% 120%, 0% -20%, 100% 50%;
+        }
+      }
+
+      @keyframes hue-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+
+      @keyframes grid-slide {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+        to {
+          transform: translate3d(36px, 36px, 0);
+        }
+      }
+
+      @keyframes neon-pulse {
+        from {
+          filter: saturate(105%) brightness(102%);
+        }
+        to {
+          filter: saturate(145%) brightness(120%);
+        }
+      }
+
+      @keyframes chroma-jitter {
+        0%,
+        91%,
+        100% {
+          transform: translate(0, 0);
+        }
+        92% {
+          transform: translate(-1px, 1px);
+        }
+        94% {
+          transform: translate(1px, -1px);
+        }
+        96% {
+          transform: translate(0.6px, 0.4px);
+        }
+      }
+
+      @media (max-width: 700px) {
+        body {
+          overflow: auto;
+        }
+
+        .stage {
+          min-height: 100svh;
+        }
+
+        .stage::before {
+          opacity: 0.66;
+        }
+
+        .stage::after {
+          opacity: 0.18;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <h1 id="hero-text" class="neon-text"></h1>
+    </main>
+
+    <script>
+      const contentText = "Du warst schneller beim neuen Job, wir waren schneller bei der Domain. Gruß D&M";
+      document.getElementById("hero-text").textContent = contentText;
+    </script>
+  </body>
+</html>
